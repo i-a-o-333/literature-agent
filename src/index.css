@@ -1,0 +1,166 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+@import "katex/dist/katex.min.css";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Cormorant Garamond", serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  
+  --color-pink-pale: #f3f4f6;
+  --color-pink-deep: #db2777;
+  --color-dark-bg: #09090b;
+  --color-dark-surface: #121216;
+}
+
+@layer base {
+  body {
+    @apply bg-dark-bg text-pink-pale font-sans antialiased;
+  }
+}
+
+.prose-invert, .prose-invert * {
+  color: inherit !important;
+}
+
+.bg-grid-hud {
+  background-image: radial-gradient(rgba(219, 39, 119, 0.04) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+.hud-panel {
+  background: rgba(18, 18, 22, 0.65);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(219, 39, 119, 0.12);
+}
+
+.hud-glow-pulse {
+  animation: hud-pulse 3s infinite ease-in-out;
+}
+
+@keyframes hud-pulse {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(219, 39, 119, 0.04), inset 0 0 10px rgba(219, 39, 119, 0.02);
+    border-color: rgba(219, 39, 119, 0.12);
+  }
+  50% {
+    box-shadow: 0 0 35px rgba(219, 39, 119, 0.18), inset 0 0 15px rgba(219, 39, 119, 0.06);
+    border-color: rgba(219, 39, 119, 0.3);
+  }
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.02);
+  border-radius: 3px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(219, 39, 119, 0.15);
+  border-radius: 3px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(219, 39, 119, 0.35);
+}
+
+@media print {
+  @page {
+    margin: 0.5in;
+    size: letter;
+  }
+
+  body {
+    background: white !important;
+    color: black !important;
+    overflow: visible !important;
+  }
+
+  /* Selective Print Logic: Only hide everything if we are in a specific mode */
+  body.printing-report #root > div > *:not(main),
+  body.printing-report #root > div > main > *:not(.grid),
+  body.printing-report #root > div > main .grid > *:not(.lg\:col-span-8),
+  body.printing-snapshot #root > div > *:not(.print-snapshot-container) {
+    display: none !important;
+  }
+
+  body.printing-report .print-report-container {
+    display: block !important;
+    visibility: visible !important;
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    background: white !important;
+    color: black !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  /* Ensure charts and text are visible and high quality */
+  .print-report-container *,
+  .print-snapshot-container * {
+    color: black !important;
+    border-color: #eee !important;
+    background-color: transparent !important;
+    visibility: visible !important;
+  }
+
+  .print-report-container .bg-dark-bg,
+  .print-report-container .bg-dark-surface,
+  .print-report-container .bg-black\/20,
+  .print-report-container .bg-black\/40 {
+    background-color: #f9f9f9 !important;
+    border: 1px solid #eee !important;
+  }
+
+  .print-report-container .text-pink-deep {
+    color: #FF6321 !important;
+  }
+
+  .print-report-container .text-pink-pale\/70,
+  .print-report-container .text-pink-pale\/40,
+  .print-report-container .text-pink-pale\/60 {
+    color: #444 !important;
+  }
+
+  .print-report-container .prose-invert {
+    color: black !important;
+  }
+
+  .print-report-container section,
+  .print-report-container .bg-dark-bg,
+  .print-report-container .bg-dark-surface {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .katex {
+    color: inherit !important;
+  }
+
+  .katex-display {
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    margin: 1em 0 !important;
+  }
+
+  /* Ensure the snapshot container is visible during capture even if hidden off-screen */
+  .print-snapshot-container {
+    background: white !important;
+    color: black !important;
+  }
+
+  /* Force charts to be visible */
+  .recharts-cartesian-grid-horizontal line,
+  .recharts-cartesian-grid-vertical line {
+    stroke: #eee !important;
+  }
+
+  .recharts-text {
+    fill: #666 !important;
+  }
+}
